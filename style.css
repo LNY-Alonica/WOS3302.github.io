@@ -1,0 +1,293 @@
+/* --- VARIABLE & RESET --- */
+:root {
+    --bg-dark: #0a0c10;
+    --bg-card: #151922;
+    --primary: #00e5ff; /* Warna Cyan/Es Neon */
+    --secondary: #ff4757; /* Warna Merah Perang */
+    --text-main: #ffffff;
+    --text-muted: #a0aab5;
+    --font-heading: 'Rajdhani', sans-serif; /* Font kotak ala sci-fi/game */
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* --- HEADER / NAVBAR --- */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 12, 16, 0.85); /* Transparan */
+    backdrop-filter: blur(10px); /* Efek Blur Kaca */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.highlight {
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    margin-left: 30px;
+    font-weight: 500;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    padding: 8px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    color: var(--primary) !important;
+}
+
+.nav-btn:hover {
+    background: var(--primary);
+    color: #000 !important;
+    box-shadow: 0 0 15px var(--primary);
+}
+
+.menu-toggle { display: none; cursor: pointer; font-size: 1.5rem; }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Gambar Background Salju - Ganti URL ini jika mau gambar sendiri */
+    background: linear-gradient(to bottom, rgba(10,12,16,0.3), var(--bg-dark)), 
+                url('https://images.unsplash.com/photo-1548263594-a71ea65a857c?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.tagline {
+    color: var(--primary);
+    font-family: var(--font-heading);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* BUTTONS */
+.cta-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-main {
+    padding: 15px 40px;
+    background: var(--primary);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    clip-path: polygon(10% 0, 100% 0, 100% 80%, 90% 100%, 0 100%, 0 20%); /* Bentuk tombol futuristik */
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+}
+
+.btn-secondary {
+    padding: 15px 40px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+/* --- STATS BAR --- */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    background: var(--bg-card);
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    padding: 30px 0;
+    margin-top: -50px; /* Supaya nempel ke hero sedikit */
+    position: relative;
+    z-index: 10;
+}
+
+.stat-box {
+    padding: 0 60px;
+    text-align: center;
+    border-right: 1px solid #333;
+}
+
+.stat-box:last-child { border-right: none; }
+
+.stat-box h3 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: #fff;
+}
+
+.stat-box p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- SECTIONS (Rules/Grid) --- */
+.container {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--bg-card);
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--primary);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #1a1e29;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card .icon { font-size: 2.5rem; margin-bottom: 20px; }
+
+.card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.card p { color: var(--text-muted); line-height: 1.7; }
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 0.8rem;
+}
+
+/* --- ANIMATION --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .stats-container { flex-direction: column; gap: 20px; padding: 20px 0; }
+    .stat-box { border-right: none; border-bottom: 1px solid #333; padding-bottom: 20px; }
+    .stat-box:last-child { border-bottom: none; }
+    .nav-links { display: none; } /* Sederhana: sembunyikan menu di HP */
+    .menu-toggle { display: block; }
+    .cta-group { flex-direction: column; }
+    .btn-main, .btn-secondary { width: 100%; text-align: center;}
+}
